@@ -1,0 +1,41 @@
+name: kingdom_quest
+description: Kingdom Quest - RPG familiar para misiones de la vida real.
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: '>=3.5.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  flutter_riverpod: ^2.6.1
+  go_router: ^14.6.2
+  sqflite: ^2.4.1
+  sqflite_common_ffi_web: ^1.0.0
+  path: ^1.9.0
+  crypto: ^3.0.6
+  uuid: ^4.5.1
+  google_fonts: ^6.2.1
+  file_picker: ^8.1.6
+  video_player: ^2.9.2
+  confetti: ^0.8.0
+  audioplayers: ^6.4.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  image: ^4.5.4
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/skins/default/
+    - assets/skins/custom/
+    - assets/skins/GUIA_DISENADOR.txt
+    - assets/sounds/default/
+    - assets/sounds/custom/

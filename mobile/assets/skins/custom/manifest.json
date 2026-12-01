@@ -1,0 +1,6 @@
+{
+  "id": "custom",
+  "name": "Mi Diseño",
+  "description": "Coloca aquí los PNG del diseñador con los mismos nombres que en default/. Luego en la app: Ajustes → Tema visual → Mi Diseño. Ver ../GUIA_DISENADOR.txt",
+  "assets": {}
+}

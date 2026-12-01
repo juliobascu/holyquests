@@ -1,0 +1,32 @@
+{
+  "id": "default",
+  "name": "Reino Clásico",
+  "description": "Reemplaza cada MP3 manteniendo el mismo nombre. Ver ../GUIA_DISENADOR.txt sección AUDIO.",
+  "format": "MP3 recomendado; placeholders incluidos como .wav (generate-sound-placeholders.cmd)",
+  "assets": {
+    "quest_accept.mp3": {
+      "duration": "0.5-2s",
+      "usage": "Hijo acepta misión"
+    },
+    "quest_approved.mp3": {
+      "duration": "1-3s",
+      "usage": "Padre aprueba misión (+ confetti)"
+    },
+    "redemption_request.mp3": {
+      "duration": "0.5-2s",
+      "usage": "Hijo solicita canje en la tienda"
+    },
+    "redemption_fulfilled.mp3": {
+      "duration": "1-3s",
+      "usage": "Padre marca recompensa como entregada"
+    },
+    "achievement_unlock.mp3": {
+      "duration": "1-4s",
+      "usage": "Nuevo logro desbloqueado"
+    },
+    "button_tap.mp3": {
+      "duration": "0.1-0.5s",
+      "usage": "Clic en botones RPG (opcional)"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "default",
+  "name": "Reino Clásico",
+  "description": "Reemplaza cada PNG manteniendo el mismo nombre. Guía completa: ../GUIA_DISENADOR.txt",
+  "assets": {
+    "background.png": {
+      "size": "1080x1920",
+      "usage": "Fondo pantalla del héroe (Diario del Gremio)"
+    },
+    "background_parent.png": {
+      "size": "1080x1920",
+      "usage": "Fondo pantallas del padre (opcional, usa background si falta)"
+    },
+    "guild_board.png": {
+      "size": "900x700",
+      "usage": "Tablón de madera del gremio (se estira al ancho)"
+    },
+    "parchment.png": {
+      "size": "800x300",
+      "usage": "Pergamino de misión activa (9-slice recomendado: bordes ~40px)"
+    },
+    "parchment_completed.png": {
+      "size": "800x300",
+      "usage": "Pergamino misión completada hoy"
+    },
+    "pin.png": {
+      "size": "80x80",
+      "usage": "Clavo/chincheta sobre el pergamino"
+    },
+    "hero_frame.png": {
+      "size": "200x260",
+      "usage": "Marco del retrato del héroe"
+    },
+    "hud_panel.png": {
+      "size": "900x220",
+      "usage": "Panel de stats (Experiencia, monedas)"
+    },
+    "button_primary.png": {
+      "size": "600x120",
+      "usage": "Botón principal (Aceptar misión, etc.)"
+    },
+    "button_secondary.png": {
+      "size": "600x120",
+      "usage": "Botón secundario"
+    },
+    "parchment_detail.png": {
+      "size": "900x1100",
+      "usage": "Pergamino grande del detalle de misión"
+    },
+    "parent_panel.png": {
+      "size": "900x1200",
+      "usage": "Panel principal del Salón Real (padre)"
+    }
+  }
+}
