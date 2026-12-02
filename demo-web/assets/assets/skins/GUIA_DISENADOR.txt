@@ -1,0 +1,325 @@
+================================================================================
+  KINGDOM QUEST — GUÍA COMPLETA PARA DISEÑADOR (PNG + AUDIO)
+  Assets visuales y efectos de sonido intercambiables
+================================================================================
+
+RESUMEN RÁPIDO
+--------------
+1. Genera plantillas (primera vez):  mobile/setup-assets.cmd
+   (PNG en assets/skins/default/ + sonidos WAV en assets/sounds/default/)
+   Alternativa: generate-skin-placeholders.cmd y generate-sound-placeholders.cmd
+2. El diseñador entrega PNG + MP3 con los MISMOS nombres que en default/.
+3. Copia en  assets/skins/{default|custom}/  y  assets/sounds/{default|custom}/
+4. En la app: Ajustes → Tema visual → elige tema (PNG y sonidos van juntos).
+5. Ajustes → Efectos de sonido → activar/desactivar.
+6. Hot restart (R) o reinicia run-chrome.cmd.
+
+
+================================================================================
+  ESTRUCTURA DE CARPETAS (desde la raíz del proyecto Flutter)
+================================================================================
+
+  mobile/
+    assets/
+      skins/
+        GUIA_DISENADOR.txt          ← este archivo
+        default/                    ← Tema "Reino Clásico"
+          manifest.json             ← catálogo técnico (referencia)
+          background.png
+          background_parent.png
+          guild_board.png
+          ... (todos los PNG listados abajo)
+        custom/                     ← Tema "Mi Diseño" (tu pack personalizado)
+          manifest.json
+          (mismos nombres de archivo que en default/)
+      sounds/
+        default/                    ← Sonidos "Reino Clásico"
+          manifest.json
+          quest_accept.mp3
+          quest_approved.mp3
+          ... (todos los MP3 listados en sección AUDIO)
+        custom/                     ← Sonidos "Mi Diseño"
+          manifest.json
+          (mismos nombres que default/)
+
+IMPORTANTE — PNG
+  • Los nombres de archivo son EXACTOS (minúsculas, con guion_bajo).
+  • Formato: PNG (transparencia donde se indique).
+  • No renombres carpetas default/ ni custom/.
+  • No cambies las extensiones (.png).
+
+
+================================================================================
+  PASO 1 — GENERAR PLANTILLAS (recomendado la primera vez)
+================================================================================
+
+En Windows, desde la carpeta mobile:
+
+  generate-skin-placeholders.cmd
+
+Eso crea en  assets/skins/default/  los 13 PNG con:
+  • Tamaño correcto
+  • Etiqueta con el nombre del archivo
+  • Zona marcada "contenido" (donde la app dibuja texto e iconos encima)
+
+El diseñador puede abrir esos PNG en Photoshop, Figma export, Procreate, etc.
+y pintar encima manteniendo la zona central libre para el texto de la app.
+
+
+================================================================================
+  PASO 2 — QUÉ ENTREGA EL DISEÑADOR
+================================================================================
+
+Una carpeta con exactamente estos 13 archivos PNG:
+
+  ┌─────────────────────────┬─────────────┬──────────────────────────────────┐
+  │ ARCHIVO                 │ TAMAÑO (px) │ DÓNDE SE VE EN LA APP             │
+  ├─────────────────────────┼─────────────┼──────────────────────────────────┤
+  │ background.png          │ 1080 × 1920 │ Fondo pantalla del HIJO            │
+  │                         │             │ (Diario del Héroe, misiones, etc.) │
+  ├─────────────────────────┼─────────────┼──────────────────────────────────┤
+  │ background_parent.png   │ 1080 × 1920 │ Fondo pantalla del PADRE           │
+  │                         │             │ (Panel del Reino / Salón Real)     │
+  ├─────────────────────────┼─────────────┼──────────────────────────────────┤
+  │ hud_panel.png           │  900 × 220  │ Panel superior del héroe: nombre,  │
+  │                         │             │ nivel, barras XP y monedas         │
+  ├─────────────────────────┼─────────────┼──────────────────────────────────┤
+  │ hero_frame.png          │  200 × 260  │ Marco del avatar (emoji del héroe) │
+  │                         │             │ Centro libre ~70% para el emoji    │
+  ├─────────────────────────┼─────────────┼──────────────────────────────────┤
+  │ guild_board.png         │  900 × 700  │ Tablón de madera del gremio        │
+  │                         │             │ (lista de misiones del hijo)       │
+  ├─────────────────────────┼─────────────┼──────────────────────────────────┤
+  │ parchment.png           │  800 × 300  │ Tarjeta de misión activa           │
+  ├─────────────────────────┼─────────────┼──────────────────────────────────┤
+  │ parchment_completed.png │  800 × 300  │ Tarjeta misión completada hoy      │
+  │                         │             │ (tono distinto, ej. verde suave)   │
+  ├─────────────────────────┼─────────────┼──────────────────────────────────┤
+  │ pin.png                 │   80 × 80   │ Clavo/chincheta sobre el pergamino │
+  │                         │             │ PNG con transparencia              │
+  ├─────────────────────────┼─────────────┼──────────────────────────────────┤
+  │ parchment_detail.png    │  900 ×1100  │ Pergamino grande al abrir misión   │
+  ├─────────────────────────┼─────────────┼──────────────────────────────────┤
+  │ parent_panel.png        │  900 ×1200  │ Panel principal del padre          │
+  │                         │             │ (héroes, diarias, misiones activas)│
+  ├─────────────────────────┼─────────────┼──────────────────────────────────┤
+  │ button_primary.png      │  600 × 120  │ Botón principal (dorado)           │
+  │                         │             │ Aceptar misión, Guardar, etc.      │
+  ├─────────────────────────┼─────────────┼──────────────────────────────────┤
+  │ button_secondary.png    │  600 × 120  │ Botón secundario (oscuro/borde)    │
+  │                         │             │ Cancelar, Volver, etc.             │
+  └─────────────────────────┴─────────────┴──────────────────────────────────┘
+
+
+================================================================================
+  PASO 3 — DÓNDE COPIAR LOS PNG (dos temas intercambiables)
+================================================================================
+
+OPCIÓN A — Reemplazar el tema por defecto
+  Copia los PNG en:
+    mobile/assets/skins/default/
+  En la app elige: Ajustes → Tema visual → "Reino Clásico"
+
+OPCIÓN B — Tema aparte sin tocar el default
+  Copia los MISMOS nombres en:
+    mobile/assets/skins/custom/
+  En la app elige: Ajustes → Tema visual → "Mi Diseño"
+
+Puedes tener ambos a la vez y cambiar entre ellos desde Ajustes.
+
+
+================================================================================
+  PASO 4 — PROBAR EN LA APP
+================================================================================
+
+1. Asegúrate de que los PNG estén en la carpeta correcta (ver arriba).
+2. Ejecuta  mobile/run-chrome.cmd  (o hot restart con R si ya está abierta).
+3. Entra como hijo o padre y revisa cada pantalla.
+4. Si un PNG no carga, la app muestra el estilo por código (fallback) sin romper.
+
+NOTA SOBRE ERRORES 404 EN CONSOLA
+  Si ves mensajes como "failed to fetch ... button_primary.png":
+  → Falta ese archivo en la carpeta del tema activo.
+  → Solución: ejecuta generate-skin-placeholders.cmd o copia el PNG del diseñador.
+
+
+================================================================================
+  REGLAS DE DISEÑO (importante para que se vea bien)
+================================================================================
+
+FONDOS (background.png / background_parent.png)
+  • Pantalla completa; se estiran con BoxFit.cover.
+  • Deja los bordes más oscuros o con textura; el contenido va centrado.
+  • background = ambiente aventura (hijo).
+  • background_parent = ambiente más sobrio / salón real (padre).
+
+PANELES (hud_panel, guild_board, parent_panel)
+  • La app estira la imagen al ancho disponible.
+  • NO escribas texto fijo en el PNG (títulos, nombres, números).
+  • Solo textura, bordes, marcos decorativos.
+
+PERGAMINOS (parchment, parchment_completed, parchment_detail)
+  • Deja el CENTRO libre para título, descripción y recompensas.
+  • Márgenes seguros ~40 px en bordes (9-slice mental).
+  • parchment_completed: variante visual (ej. pergamino verde claro).
+
+PIN (pin.png)
+  • PNG transparente; la app lo centra ARRIBA del pergamino.
+  • Diseña el clavo visto de frente o ligeramente inclinado.
+
+MARCO AVATAR (hero_frame.png)
+  • Centro hueco o oscuro; encima va el emoji del personaje (🛡️ ⚔️ etc.).
+
+BOTONES (button_primary / button_secondary)
+  • Diseño horizontal; la app estira al ancho del botón.
+  • El TEXTO del botón lo dibuja la app encima (no incluir letras en el PNG).
+  • primary = acción principal (dorado).
+  • secondary = acción secundaria (más discreto).
+
+TRANSPARENCIA
+  • Usar en: pin.png, opcionalmente bordes de pergaminos.
+  • Fondos opacos en: background, guild_board, botones.
+
+
+================================================================================
+  MAPA PANTALLA → ARCHIVOS (referencia rápida)
+================================================================================
+
+PANTALLA HIJO — Diario del Héroe (/child/home)
+  background.png, hud_panel.png, hero_frame.png,
+  guild_board.png, parchment.png, parchment_completed.png, pin.png
+
+PANTALLA HIJO — Detalle de misión
+  parchment_detail.png, pin.png, button_primary.png
+
+PANTALLA PADRE — Panel del Reino (/parent)
+  background_parent.png, parent_panel.png, hero_frame.png,
+  parchment.png, button_primary.png, button_secondary.png
+
+BOTONES (toda la app)
+  button_primary.png, button_secondary.png
+
+AJUSTES → Tema visual
+  Cambia entre carpeta default/ y custom/ sin tocar código.
+
+
+================================================================================
+  FLUJO DE TRABAJO DISEÑADOR ↔ DESARROLLADOR
+================================================================================
+
+  DISEÑADOR                          DESARROLLADOR (tú)
+  ─────────                          ───────────────────
+  1. Recibe plantillas               1. Ejecuta generate-skin-placeholders.cmd
+     (placeholders)                     y envía carpeta default/ al diseñador
+  2. Diseña encima manteniendo       2. Recibe ZIP con los 13 PNG
+     nombres y zonas libres          3. Copia a assets/skins/custom/
+  3. Exporta PNG @1x con             4. run-chrome.cmd → Ajustes → Mi Diseño
+     tamaños de la tabla             5. Revisa hijo + padre + botones
+  4. Entrega ZIP con nombres         6. Iteración: reemplazar PNG → hot restart
+
+
+================================================================================
+  PREGUNTAS FRECUENTES
+================================================================================
+
+¿Puedo cambiar solo algunos PNG?
+  Sí. Los que falten usan el dibujo por código automáticamente.
+
+¿Puedo usar JPG?
+  No. Solo PNG (transparencia en pin y opcional en pergaminos).
+
+¿Hay que recompilar la app cada vez?
+  Tras cambiar PNG: hot restart (R) suele bastar.
+  Si agregaste archivos nuevos a la carpeta por primera vez, reinicia run-chrome.cmd.
+
+¿Puedo agregar más temas?
+  Sí, pero hoy la app tiene default y custom. Para un tercer tema
+  hay que registrarlo en código (SkinRegistry).
+
+¿Los textos van en el PNG?
+  NO. Títulos, nombres, XP, monedas y botones los dibuja la app encima.
+  El PNG es solo el "marco" visual.
+
+  • No cambies las extensiones (.png).
+
+IMPORTANTE — AUDIO
+  • Formato: MP3 (recomendado). OGG/WAV posible si el dev cambia extensión en código.
+  • Nombres EXACTOS (ver sección AUDIO abajo).
+  • Sonidos cortos (SFX), no música de fondo loop.
+  • Si falta un MP3, la app sigue sin error (solo silencio en ese evento).
+
+
+================================================================================
+  SECCIÓN AUDIO — EFECTOS DE SONIDO (MP3)
+================================================================================
+
+Los sonidos usan la MISMA carpeta de tema que los PNG:
+  • Tema "Reino Clásico"  → assets/sounds/default/
+  • Tema "Mi Diseño"      → assets/sounds/custom/
+
+Al cambiar tema visual en Ajustes, cambian PNG y sonidos a la vez.
+
+ARCHIVOS DE AUDIO REQUERIDOS
+----------------------------
+
+  ┌──────────────────────────┬────────────┬─────────────────────────────────┐
+  │ ARCHIVO                  │ DURACIÓN   │ CUÁNDO SUENA                    │
+  ├──────────────────────────┼────────────┼─────────────────────────────────┤
+  │ quest_accept.mp3         │ 0.5 – 2 s  │ Hijo pulsa "Aceptar misión"     │
+  │ quest_approved.mp3       │ 1 – 3 s    │ Padre aprueba misión (+ confetti)│
+  │ redemption_request.mp3   │ 0.5 – 2 s  │ Hijo canjea en la tienda        │
+  │ redemption_fulfilled.mp3 │ 1 – 3 s    │ Padre entrega recompensa        │
+  │ achievement_unlock.mp3   │ 1 – 4 s    │ Logro nuevo desbloqueado        │
+  │ button_tap.mp3           │ 0.1 – 0.5 s│ Clic en botones (opcional)      │
+  └──────────────────────────┴────────────┴─────────────────────────────────┘
+
+CONSEJOS PARA DISEÑAR SONIDOS
+-----------------------------
+  • Estilo RPG/fantasía coherente con la app (no realismo moderno).
+  • Volumen normalizado (evitar clips); la app no ajusta volumen por archivo.
+  • quest_approved / achievement_unlock: tono triunfal, fanfarria corta.
+  • quest_accept: metal de espada, sello, o "whoosh" épico suave.
+  • redemption_*: monedas, cofre, campana positiva.
+  • button_tap: clic madera/metal muy breve (opcional; sin archivo = silencio).
+  • Exportar MP3 128–192 kbps es suficiente para SFX.
+
+SONIDOS PLACEHOLDER INCLUIDOS
+-----------------------------
+  El proyecto incluye tonos placeholder generados (WAV; MP3 si tienes ffmpeg):
+    mobile\generate-sound-placeholders.cmd
+  Ejecuta ese script una vez tras clonar el repo. Reemplázalos con MP3 finales
+  del diseñador cuando los tengas (mismo nombre de archivo).
+
+DÓNDE CONSEGUIR SONIDOS
+-----------------------
+  • Tu diseñador de audio / Foley custom (ideal).
+  • Librerías libres CC0: kenney.nl (RPG Audio, UI Audio), OpenGameArt.org.
+  • Crédito opcional Kenney: "kenney.nl" (CC0, no obligatorio).
+  • Renombrar al nombre exacto de la tabla antes de copiar a la carpeta.
+  • Formatos aceptados: .mp3 (preferido), .wav, .ogg
+
+PROBAR SONIDOS
+--------------
+  1. generate-sound-placeholders.cmd  (o copia MP3 en assets/sounds/default/)
+  2. flutter pub get  (primera vez, paquete audioplayers).
+  3. Hot restart.
+  4. Ajustes → Efectos de sonido → ON.
+  5. Dispara el evento (aceptar misión, aprobar, canjear, etc.).
+
+NOTA WEB (Chrome)
+  Algunos navegadores bloquean audio hasta interacción del usuario.
+  Si no suena en web, prueba tras pulsar un botón o en APK Android.
+
+
+================================================================================
+  CONTACTO TÉCNICO
+================================================================================
+
+Catálogo PNG:  assets/skins/default/manifest.json
+Catálogo audio: assets/sounds/default/manifest.json
+Código PNG:    lib/core/skin/skin_assets.dart
+Código audio:  lib/core/sound/sound_assets.dart
+
+Si cambias un nombre de archivo, avisa al desarrollador para actualizar el código.
+
+================================================================================
